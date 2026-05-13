@@ -1,0 +1,12 @@
+#!/bin/bash
+cd $HOME/GOG\ Games/Neverwinter\ Nights\ Enhanced\ Edition/game/bin/linux-x86
+./nwmain-linux -dmc
+
+cd $HOME/.local/share/Neverwinter\ Nights/logs
+
+FILE="nwclientLog1.txt"
+NAME="${FILE%.*}"
+EXT="${FILE##*.}"
+DATE=$(date +%Y%m%d_%H%M%S)
+
+mv "$FILE" ./OldLogs/"DM_BUTTERS_${NAME}_${DATE}.${EXT}"
